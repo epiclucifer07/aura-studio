@@ -26,7 +26,7 @@ Aura Studio’s Vercel target is the **browser app** built with React and Vite. 
 
 ## Deploy through the Vercel dashboard
 
-Put the extracted project in a Git repository that you control, then import that repository as a new Vercel project. Set the project root to the directory containing `package.json`. The included `vercel.json` supplies the install command, build command, output directory, and single-page-app fallback; no environment variables are needed unless you want to activate the Windows download button.
+Put the extracted project in a Git repository that you control, then import that repository as a new Vercel project. Set the project root to the directory containing `package.json`. The included `vercel.json` supplies the install command, build command, output directory, and single-page-app fallback. The Windows download button already points to the public GitHub Release; set `VITE_WINDOWS_DOWNLOAD_URL` only if you want to use a different host.
 
 ## Configuration in this pack
 
@@ -39,9 +39,9 @@ Put the extracted project in a Git repository that you control, then import that
 
 ## Device-aware download button
 
-The top-bar button detects the visitor’s device. At present, only the Windows x64 portable ZIP exists. On Windows, the button downloads the ZIP when `VITE_WINDOWS_DOWNLOAD_URL` is configured; until then, it explains that the public download link is missing. Other platforms see that a native build is not available yet.
+The top-bar button detects the visitor’s device. At present, only the Windows x64 portable ZIP exists. On Windows, it downloads [Aura Studio 0.1.0 from GitHub Releases](https://github.com/epiclucifer07/aura-studio/releases/download/v0.1.0/Aura-Studio-Windows-x64-0.1.0.zip). Other platforms see that a native build is not available yet.
 
-Host the Windows ZIP at a direct public download URL outside this static project, then add `VITE_WINDOWS_DOWNLOAD_URL` to the Vercel project’s Environment Variables and redeploy. For a cross-origin host, configure the file response with `Content-Disposition: attachment` so the browser downloads it instead of opening it. The current ZIP is about 157 MB. Vercel’s documented Hobby static-file upload limit is 100 MB, so do not put this ZIP into the Vercel project pack on that plan. Check [Vercel limits](https://vercel.com/docs/limits) for current plan limits. The variable is embedded into the browser build, so it must not contain private tokens or credentials.
+The release ZIP is hosted outside Vercel and is about 157 MB. Vercel’s documented Hobby static-file upload limit is 100 MB, so do not put this ZIP into the Vercel project pack on that plan. To use a different host, configure `VITE_WINDOWS_DOWNLOAD_URL` with its public direct-download URL and redeploy. For a cross-origin host, serve the file with `Content-Disposition: attachment`. This variable is embedded into the browser build, so it must not contain private tokens or credentials. See [Vercel limits](https://vercel.com/docs/limits) for current plan limits.
 
 ## What the deployment does not include
 

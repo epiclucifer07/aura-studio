@@ -20,7 +20,8 @@ function detectPlatform(): SupportedPlatform {
   return 'other';
 }
 
-const windowsDownloadUrl = (import.meta.env.VITE_WINDOWS_DOWNLOAD_URL ?? '').trim();
+const defaultWindowsDownloadUrl = 'https://github.com/epiclucifer07/aura-studio/releases/download/v0.1.0/Aura-Studio-Windows-x64-0.1.0.zip';
+const windowsDownloadUrl = (import.meta.env.VITE_WINDOWS_DOWNLOAD_URL?.trim() || defaultWindowsDownloadUrl).trim();
 
 export function DeviceDownloadControl() {
   const platform = detectPlatform();
@@ -49,7 +50,7 @@ export function DeviceDownloadControl() {
     };
   }, [open]);
 
-  if (platform === 'Windows' && windowsDownloadUrl) {
+  if (platform === 'Windows') {
     return (
       <a className="top-action download-action" href={windowsDownloadUrl} download aria-label="Download Aura Studio for Windows x64">
         <Download size={15} aria-hidden="true" />
@@ -81,15 +82,9 @@ export function DeviceDownloadControl() {
             <strong>Get Aura Studio</strong>
             <span>Recommended for {platformLabel}</span>
           </div>
-          {platform === 'Windows' ? (
-            <p className="download-status" aria-live="polite">
-              The Windows x64 portable app is ready, but this site does not have a public download URL configured yet.
-            </p>
-          ) : (
-            <p className="download-status" aria-live="polite">
-              A native app for {platformLabel} is not available yet. The only packaged desktop build is Windows x64.
-            </p>
-          )}
+          <p className="download-status" aria-live="polite">
+            A native app for {platformLabel} is not available yet. The only packaged desktop build is Windows x64.
+          </p>
           <p className="download-build-note">Downloads are separate from the browser workspace.</p>
         </div>
       )}

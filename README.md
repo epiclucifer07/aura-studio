@@ -3,6 +3,14 @@
 **A calmer home for the files you create, read, and organize.** Aura Studio is a local-first, multi-tab workspace prototype for opening files, viewing supported formats, and making lightweight exports.
 
 <p align="center">
+  <a href="https://github.com/epiclucifer07/aura-studio/releases/download/v0.1.0/Aura-Studio-Windows-x64-0.1.0.zip"><strong>⬇️ Download for Windows (x64)</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/epiclucifer07/aura-studio/releases">View all releases</a>
+</p>
+
+The current download is an unsigned portable ZIP; Windows may show a SmartScreen warning. No macOS or Linux app package is available yet.
+
+<p align="center">
   <img src="docs/images/aura-studio-home.png" alt="Aura Studio home screen showing the warm, cream-and-caramel workspace, file actions, recent files, and creative workspaces" width="100%">
 </p>
 
@@ -52,7 +60,7 @@ The static site is written to `dist/`. `pnpm build:web` uses root-based asset pa
 
 The included [`vercel.json`](vercel.json) configures the frozen pnpm install, Vite build, `dist/` output, and SPA fallback. Deployment serves the browser app only; it does not run the Electron desktop shell.
 
-The top-bar download control detects the visitor’s platform. At present, **Windows x64 is the only packaged desktop build**. To activate its download, set `VITE_WINDOWS_DOWNLOAD_URL` in the Vercel project to a public direct-download URL and redeploy. Host the ZIP outside the Vercel Hobby project: the current Windows package is about 157 MB, above Hobby’s documented 100 MB static-file limit. See [`DEPLOY_VERCEL.md`](DEPLOY_VERCEL.md) for deployment steps and details.
+The top-bar download control detects the visitor’s platform. At present, **Windows x64 is the only packaged desktop build**. It downloads the [published Windows ZIP](https://github.com/epiclucifer07/aura-studio/releases/download/v0.1.0/Aura-Studio-Windows-x64-0.1.0.zip) by default; set `VITE_WINDOWS_DOWNLOAD_URL` in the Vercel project only if you want to override that host. The ZIP is about 157 MB, above Vercel Hobby’s documented 100 MB static-file limit, so it is hosted on GitHub Releases instead. See [`DEPLOY_VERCEL.md`](DEPLOY_VERCEL.md) for deployment steps and details.
 
 ## 🪟 Build the Windows desktop app
 
