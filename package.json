@@ -1,0 +1,61 @@
+{
+  "name": "aura-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A local-first file workspace prototype with an offline Windows desktop shell.",
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "build:web": "tsc -b && vite build --base=/",
+    "check": "tsc -b --pretty false",
+    "desktop:dev": "pnpm build && electron .",
+    "desktop:dist:win": "pnpm build && electron-builder --win nsis --x64",
+    "desktop:portable:win": "pnpm build && electron-builder --win zip --x64"
+  },
+  "dependencies": {
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.0"
+  },
+  "build": {
+    "appId": "com.aura.studio",
+    "productName": "Aura Studio",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "signAndEditExecutable": false,
+      "artifactName": "Aura-Studio-Windows-x64-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
