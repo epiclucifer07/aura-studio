@@ -9,6 +9,7 @@
 ## 2. Home and Files views
 - [x] Home and Files views must demonstrate recent items, search, sorting, favorites, and grid/list presentation.
 - [x] Surface quick actions and recently opened local files in a way that supports discovery.
+- [x] Include an accessible home-screen CTA linking to the public v0.1.0 GitHub Release page while keeping the device-aware top-bar download control.
 
 ## 3. Universal local file opening and browser-supported previews
 - [x] Provide a universal local-file selection flow.
