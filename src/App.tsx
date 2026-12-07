@@ -243,7 +243,21 @@ function WorkspaceHome({ view, files, allFiles, listMode, query, onQuery, onOpen
   const ViewIcon = viewIcon;
 
   if (isHome) return <div className="home-scroll page-wrap">
-    <div className="hero-row"><div><div className="eyebrow"><span className="eyebrow-dot" /> YOUR CREATIVE WORKSPACE</div><h1>Make room for <span>what’s next.</span></h1><p className="hero-sub">A calmer place for all the things you create, read, and make.</p></div><div className="hero-art"><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-core"><div className="brand-mark big"><span /></div></div><div className="art-spark spark-one">✦</div><div className="art-spark spark-two">✧</div></div></div>
+    <div className="hero-row">
+      <div className="hero-copy">
+        <div className="eyebrow"><span className="eyebrow-dot" /> YOUR CREATIVE WORKSPACE</div>
+        <h1>Make room for <span>what’s next.</span></h1>
+        <p className="hero-sub">A calmer place for all the things you create, read, and make.</p>
+        <div className="hero-actions">
+          <a className="hero-release-link" href="https://github.com/epiclucifer07/aura-studio/releases/tag/v0.1.0" aria-label="View Aura Studio release v0.1.0 on GitHub">
+            <Download size={15} aria-hidden="true" />
+            <span>Get Aura Studio</span>
+            <span className="hero-release-version">Windows · v0.1.0</span>
+          </a>
+        </div>
+      </div>
+      <div className="hero-art"><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-core"><div className="brand-mark big"><span /></div></div><div className="art-spark spark-one">✦</div><div className="art-spark spark-two">✧</div></div>
+    </div>
     <div className="quick-action-row"><button className="quick-primary" onClick={onOpen}><span className="quick-icon"><Upload size={17} /></span><span><strong>Open a file</strong><small>Bring in something from your device</small></span><ChevronRight size={16} /></button><button className="quick-secondary" onClick={() => onNavigate('Files')}><span className="quick-icon lilac"><FolderOpen size={17} /></span><span><strong>Browse files</strong><small>Your open files, all together</small></span><ChevronRight size={16} /></button><button className="quick-secondary" onClick={() => onToast('Create a new file is coming soon')}><span className="quick-icon mint"><Plus size={17} /></span><span><strong>Start something new</strong><small>Choose a workspace to begin</small></span><ChevronRight size={16} /></button></div>
     <div className="section-heading"><div><h2>Pick up where you left off</h2><p>Recently opened in this session</p></div><button className="text-link" onClick={() => onNavigate('Files')}>View all <ChevronRight size={14} /></button></div>
     {allFiles.length ? <div className="recent-list">{allFiles.slice(0, 5).map((file) => <FileRow key={file.id} file={file} onOpen={onOpenFile} onPin={onPin} />)}</div> : <div className="empty-recent"><div className="empty-icon"><Clock3 size={20} /></div><div><strong>Your recent files will show up here</strong><p>Open a file to see it in your workspace. Files stay in this {window.auraDesktop ? 'desktop' : 'browser'} session.</p></div><button onClick={onOpen}>Choose a file <ChevronRight size={14} /></button></div>}

@@ -122,3 +122,13 @@ button,.file-card,.file-row,.workspace-card,.workspace-tab,.nav-item,.quick-seco
 
 /* Device-aware desktop app download */
 .device-download{position:relative;display:inline-flex}.download-action{min-width:82px;text-decoration:none;white-space:nowrap}.download-action:focus-visible{outline:3px solid #805B41;outline-offset:2px}.download-popover{position:absolute;top:calc(100% + 10px);right:0;z-index:12;width:min(300px,calc(100vw - 28px));padding:14px 15px;background:#FBF8F2;border:1px solid #D8C3A9;border-radius:14px;box-shadow:0 15px 38px #3E2A1E25;animation:toast-pop .18s ease-out both}.download-popover-heading{display:flex;flex-direction:column;gap:4px;padding-bottom:10px;border-bottom:1px solid #e6d8c6}.download-popover-heading strong{font-size:12px;color:#3E2A1E}.download-popover-heading span{font-size:10px;color:#805B41}.download-status{margin:10px 0 8px;color:#3E2A1E;font-size:11px;line-height:1.5}.download-build-note{margin:0;color:#6F5847;font-size:9px;line-height:1.5}@media(max-width:850px){.download-action{min-width:34px;padding:0 8px}.download-action span{display:none}.download-popover{right:-42px}}
+
+
+/* Home hero release CTA */
+.hero-copy{max-width:430px}
+.hero-actions{display:flex;align-items:center;margin-top:13px}
+.hero-release-link{min-height:40px;display:inline-flex;align-items:center;gap:9px;padding:0 14px;border:1px solid #805B41;border-radius:8px;background:#805B41;color:#FBF8F2;text-decoration:none;font-size:10px;font-weight:700;box-shadow:0 4px 12px #3E2A1E20;transition:background-color .16s ease,border-color .16s ease,transform .16s ease}
+.hero-release-link:hover{background:#3E2A1E;border-color:#3E2A1E;transform:translateY(-1px)}
+.hero-release-link:focus-visible{outline:3px solid #3E2A1E;outline-offset:3px}
+.hero-release-link svg{flex:0 0 auto}
+.hero-release-version{color:#F7F2E9;font-size:9px;font-weight:500;opacity:.88}
